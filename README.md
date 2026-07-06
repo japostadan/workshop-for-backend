@@ -13,7 +13,7 @@ frontend/  Vite + React app
 
 See `DEV.md` for full prerequisites (Docker for Postgres) and step-by-step setup.
 
-**Quick start** (requires `DATABASE_URL` in `.env`):
+**Quick start** (`DATABASE_URL` is optional locally — without it the backend uses an in-memory store):
 
 ```bash
 # Backend
@@ -31,7 +31,7 @@ Copy `.env.example` to `.env` and fill in your values before starting the backen
 
 | Variable | Required | Description |
 |---|---|---|
-| `DATABASE_URL` | Yes | PostgreSQL connection string |
+| `DATABASE_URL` | For persistence | PostgreSQL connection string. Unset = ephemeral in-memory store. |
 | `TEST_DATABASE_URL` | For PG tests | Separate test database |
 | `CORS_ORIGIN` | No | Allowed frontend origin in production. Unset = allow all origins. |
 
@@ -53,12 +53,16 @@ cd frontend && npm test
 
 ## Deployment
 
-The backend and frontend are deployed as separate services. Two platforms are used for learning:
+The backend and frontend deploy as **separate services**. Two platforms are used for learning:
 
 - **Coolify** — uses `frontend/nixpacks.toml` for the frontend build
-- **Vercel** — uses `backend/vercel.json` and `frontend/vercel.json`
+- **Vercel** — two projects from this repo, one per directory (root directory `backend/` and `frontend/`), using `backend/vercel.json` and `frontend/vercel.json`
 
-Set `CORS_ORIGIN` on the backend service to the deployed frontend URL.
+**Persistence:** the backend uses PostgreSQL only when `DATABASE_URL` is set; otherwise it falls back to an in-memory store whose data is lost on every redeploy and serverless cold start. On Vercel, provision Postgres via **Storage → Marketplace → Neon** (Vercel retired its first-party Postgres) and set `DATABASE_URL` to the **pooled** connection string (host contains `-pooler`).
+
+Set `CORS_ORIGIN` on the backend to the exact deployed frontend origin (no trailing slash).
+
+Per-service steps: see [`backend/README.md`](backend/README.md) and [`frontend/README.md`](frontend/README.md).
 
 ## API
 
