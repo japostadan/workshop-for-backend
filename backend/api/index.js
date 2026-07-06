@@ -1,7 +1,3 @@
-import { createApp } from '../server.js'
-import { createStoreFromEnv } from '../db/quote-store-factory.js'
+import { createConfiguredApp } from '../create-configured-app.js'
 
-const store = createStoreFromEnv()
-await store.initialize()
-
-export default createApp(store, process.env.CORS_ORIGIN)
+export default await createConfiguredApp()

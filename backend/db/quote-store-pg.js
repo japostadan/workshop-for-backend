@@ -3,6 +3,8 @@ import { QuoteNotFoundError } from "../quote.js";
 export function createPgQuoteStore(pool) {
   return {
     async initialize() {
+      // Runtime self-provisioning for fresh databases (local dev, serverless cold start).
+      // Keep this table definition in sync with db/schema.sql (used by CI and manual setup).
       await pool.query(
         `CREATE TABLE IF NOT EXISTS quotes (
           id         SERIAL PRIMARY KEY,
